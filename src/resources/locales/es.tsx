@@ -236,14 +236,11 @@ const es: SiteContent = {
   playlist: {
     path: "/playlist",
     label: "Playlist",
-    // BORRADOR: título y descripción pendientes de revisión
     title: "Música para negocios: programaciones de Bido por tipo de local",
     description: "Programaciones musicales de Bido para lobbies de hotel, restaurantes, cafeterías y tiendas de moda, con música licenciada para uso comercial.",
   },
 
   playlistPage: {
-    // BORRADOR: quita esta línea cuando apruebes la introducción
-    draft: true,
     intro:
       "Estas son programaciones de Bido con música que he creado para ambientar negocios. Cada una está pensada para un tipo de local y un momento del día. Entra a la que corresponde a tu negocio para ver recomendaciones de horario, volumen y ritmo, entender qué licencia necesitas para poner música en público y escucharla en Bido.",
     supportTitle: `Apoya a ${person.firstName}`,

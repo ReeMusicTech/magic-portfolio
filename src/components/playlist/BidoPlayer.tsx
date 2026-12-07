@@ -22,17 +22,17 @@ export function BidoPlayer({ bidoEmbed, title }: BidoPlayerProps) {
 
   if (hasEmbed) {
     return (
-      <Column fillWidth radius="l" border="neutral-alpha-medium" overflow="hidden">
-        <iframe
-          src={`${embed}${embed.includes("?") ? "&" : "?"}lang=${locale}`}
-          title={`${t.playlist.playerTitle}: ${title}`}
-          width="100%"
-          height="230"
-          loading="lazy"
-          allow="autoplay; encrypted-media"
-          style={{ border: 0, display: "block" }}
-        />
-      </Column>
+      // No frame around it: the Bido card fills the iframe, whose height must match it (148px)
+      <iframe
+        src={`${embed}${embed.includes("?") ? "&" : "?"}lang=${locale}`}
+        title={`${t.playlist.playerTitle}: ${title}`}
+        width="100%"
+        height="148"
+        loading="lazy"
+        scrolling="no"
+        allow="autoplay; encrypted-media"
+        style={{ border: 0, display: "block", borderRadius: 16, colorScheme: "normal" }}
+      />
     );
   }
 
