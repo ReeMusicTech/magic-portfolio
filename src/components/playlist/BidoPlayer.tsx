@@ -11,14 +11,12 @@ interface BidoPlayerProps {
 }
 
 /**
- * Bido player for a program. While `bidoEmbed` is empty or "TODO" it shows a
- * placeholder card with a button to Bido.
- *
- * TODO(Ricardo): the embed format is pending. For now an https URL is rendered in an
- * iframe; adjust this once the real Bido embed is defined.
+ * Bido player for a program. `bidoEmbed` is the public Bido player URL
+ * (https://bido.app/embed/<slug>), rendered in an iframe with the page language.
+ * While it is empty or "TODO" it shows a placeholder card with a button to Bido.
  */
 export function BidoPlayer({ bidoEmbed, title }: BidoPlayerProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const embed = bidoEmbed?.trim() ?? "";
   const hasEmbed = embed.startsWith("https://");
 
@@ -26,10 +24,10 @@ export function BidoPlayer({ bidoEmbed, title }: BidoPlayerProps) {
     return (
       <Column fillWidth radius="l" border="neutral-alpha-medium" overflow="hidden">
         <iframe
-          src={embed}
+          src={`${embed}${embed.includes("?") ? "&" : "?"}lang=${locale}`}
           title={`${t.playlist.playerTitle}: ${title}`}
           width="100%"
-          height="380"
+          height="230"
           loading="lazy"
           allow="autoplay; encrypted-media"
           style={{ border: 0, display: "block" }}
