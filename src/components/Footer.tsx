@@ -2,11 +2,12 @@
 
 import { Row, IconButton, SmartLink, Text } from "@once-ui-system/core";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { localizedPath } from "@/i18n/config";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const { t, content } = useLocale();
+  const { locale, t, content } = useLocale();
   const { person, social } = content;
 
   return (
@@ -32,6 +33,10 @@ export const Footer = () => {
             {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
             / {t.footer.playWith}{" "}
             <SmartLink href="https://bido.app">Bido</SmartLink>
+          </Text>
+          <Text onBackground="neutral-weak">
+            {" "}
+            / <SmartLink href={localizedPath(locale, "/privacy")}>{t.footer.privacy}</SmartLink>
           </Text>
         </Text>
         <Row gap="16">

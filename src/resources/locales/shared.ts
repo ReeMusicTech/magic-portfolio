@@ -1,19 +1,12 @@
 import { About, Blog, Home, Playlist, Newsletter, Person, Social, Work } from "@/types";
 
-export type PlaylistItem = {
-  title: string;
-  description: string;
-  platform: "spotify" | "youtube" | "apple";
-  url: string;
-  featured?: boolean;
-};
-
 export type PlaylistPage = {
+  /** Shows the "draft" notice on /playlist while the intro is pending review */
+  draft?: boolean;
   intro: string;
   supportTitle: string;
   supportDescription: string;
   supportThanks: string;
-  items: PlaylistItem[];
 };
 
 export type SiteContent = {
@@ -49,15 +42,6 @@ export const calendarLink = "https://meetings.hubspot.com/ricardo-aya1";
 
 export const featuredHref = "/work/building-bido-a-blanket-music-licensing-platform";
 
-export const playlistUrls = {
-  lobby: "https://open.spotify.com/playlist/1eCz0Dd3pNvFVBlgpHx8Zm",
-  restaurant: "https://music.youtube.com/playlist?list=PL9oikhlzCWtmiN7kmdVxusq_EHAcz1Ot2",
-  jazz: "https://music.apple.com/mx/album/data-driven-dreams-vol-2/1822592670",
-  catalog: "https://music.youtube.com/browse/MPADUCujl0XxYFeJo6xqaGBe5Zdw",
-  fashion: "https://open.spotify.com/playlist/5wPaFaBKUL0rjEUa52Ybfj",
-  christmas: "https://open.spotify.com/playlist/4SR4w3Z8ElUk1Tt5EIVB7v",
-};
-
 export const projectImages = {
   bido: "/images/projects/project-01/cover-01.jpg",
   figma1: "/images/projects/project-01/cover-02.jpg",
@@ -65,3 +49,6 @@ export const projectImages = {
   next: "/images/projects/project-01/cover-04.jpg",
   troly: "/images/projects/project-02/troly-home.webp",
 };
+
+// TODO(Ricardo): cambia esta URL si hay una página específica de Bido para estas programaciones
+export const bidoUrl = "https://bido.app";

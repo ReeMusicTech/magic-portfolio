@@ -1,25 +1,21 @@
-import { cookies, headers } from "next/headers";
+import { notFound } from "next/navigation";
 import { getContent } from "@/resources/locales";
-import { LOCALE_COOKIE, isLocale, matchLocale, type Locale } from "./config";
+import { isLocale, type Locale } from "./config";
 import { getDictionary } from "./index";
 
-/**
- * Resolves the active locale on the server:
- * 1. the NEXT_LOCALE cookie (set by the language switcher)
- * 2. the browser's Accept-Language header
- * 3. the default locale
- */
-export async function getLocale(): Promise<Locale> {
-  const cookieStore = await cookies();
-  const fromCookie = cookieStore.get(LOCALE_COOKIE)?.value;
-  if (isLocale(fromCookie)) return fromCookie;
-
-  const headerStore = await headers();
-  return matchLocale(headerStore.get("accept-language"));
+/** Validates the [locale] route param. Unknown values render the 404 page. */
+export function resolveLocale(value: string | undefined): Locale {
+  if (!isLocale(value)) notFound();
+  return value;
 }
 
 /** Locale + UI dictionary + translated site content, for server components */
-export async function getI18n() {
-  const locale = await getLocale();
+export function getI18n(locale: Locale) {
   return { locale, t: getDictionary(locale), content: getContent(locale) };
+}
+
+/** Reads the [locale] param of a page or layout and returns its i18n bundle */
+export async function getI18nFromParams(params: Promise<{ locale: string }>) {
+  const { locale } = await params;
+  return getI18n(resolveLocale(locale));
 }

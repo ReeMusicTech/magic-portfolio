@@ -2,7 +2,7 @@ import { Gallery } from "@/types";
 import en from "./locales/en";
 
 // Default (English) content. Translated versions live in ./locales/{en,es,pt}.tsx
-// and are resolved per request with getI18n() (server) or useLocale() (client).
+// and are resolved from the [locale] route param with getI18n(locale) (server) or useLocale() (client).
 const { person, social, newsletter, home, about, blog, playlist, work } = en;
 
 const gallery: Gallery = {

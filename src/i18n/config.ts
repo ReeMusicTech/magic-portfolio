@@ -40,3 +40,19 @@ export function matchLocale(acceptLanguage: string | null | undefined): Locale {
   }
   return defaultLocale;
 }
+
+/** Prefixes an internal path with the locale: ("es", "/blog") -> "/es/blog", ("es", "/") -> "/es" */
+export function localizedPath(locale: Locale, path = "/"): string {
+  if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
+}
+
+/** Splits "/es/blog/slug" into { locale: "es", path: "/blog/slug" } */
+export function splitLocale(pathname: string): { locale: Locale | null; path: string } {
+  const [, first, ...rest] = pathname.split("/");
+  if (isLocale(first)) {
+    return { locale: first, path: `/${rest.join("/")}`.replace(/\/$/, "") || "/" };
+  }
+  return { locale: null, path: pathname || "/" };
+}

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
 import { routes, display } from "@/resources";
-import { localeTags } from "@/i18n/config";
+import { localeTags, localizedPath, splitLocale } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -46,8 +46,10 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
 export default TimeDisplay;
 
 export const Header = () => {
-  const pathname = usePathname() ?? "";
+  // Path without the locale prefix, so "/es/blog/x" is compared as "/blog/x"
+  const pathname = splitLocale(usePathname() ?? "/").path;
   const { locale, content } = useLocale();
+  const href = (path: string) => localizedPath(locale, path);
   const { person, about, playlist, blog, work } = content;
 
   return (
@@ -94,7 +96,7 @@ export const Header = () => {
               {routes["/"] && (
                 <ToggleButton
                   prefixIcon="home"
-                  href="/"
+                  href={href("/")}
                   selected={pathname === "/"}
                   aria-label={content.home.label}
                 />
@@ -105,7 +107,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="person"
-                      href="/about"
+                      href={href("/about")}
                       label={about.label}
                       selected={pathname === "/about"}
                     />
@@ -113,7 +115,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="person"
-                      href="/about"
+                      href={href("/about")}
                       selected={pathname === "/about"}
                     />
                   </Row>
@@ -124,7 +126,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="book"
-                      href="/playlist"
+                      href={href("/playlist")}
                       label={playlist.label}
                       selected={pathname.startsWith("/playlist")}
                     />
@@ -132,7 +134,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="book"
-                      href="/playlist"
+                      href={href("/playlist")}
                       selected={pathname.startsWith("/playlist")}
                     />
                   </Row>
@@ -143,7 +145,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="grid"
-                      href="/work"
+                      href={href("/work")}
                       label={work.label}
                       selected={pathname.startsWith("/work")}
                     />
@@ -151,7 +153,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="grid"
-                      href="/work"
+                      href={href("/work")}
                       selected={pathname.startsWith("/work")}
                     />
                   </Row>
@@ -162,7 +164,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="book"
-                      href="/blog"
+                      href={href("/blog")}
                       label={blog.label}
                       selected={pathname.startsWith("/blog")}
                     />
@@ -170,7 +172,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="book"
-                      href="/blog"
+                      href={href("/blog")}
                       selected={pathname.startsWith("/blog")}
                     />
                   </Row>

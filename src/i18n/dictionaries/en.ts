@@ -23,13 +23,26 @@ const en = {
     viewProject: "View project",
   },
   playlist: {
-    recentPlaylists: "Recent playlists",
+    recentPlaylists: "Other programs",
+    draftNotice: "Draft: this text is pending review.",
+    businessType: "For",
+    mood: "Mood",
+    viewProgram: "View program",
+    playerTitle: "Listen to this program on Bido",
+    playerPlaceholder:
+      "The Bido player for this program will appear here. In the meantime, you can open it directly on Bido.",
+    openInBido: "Open Bido",
   },
   newsletter: {
     donateNow: "Donate Now",
     invalidEmail: "Please enter a valid email address.",
   },
+  ads: {
+    label: "Advertisement",
+  },
   footer: {
+    privacy: "Privacy",
+    lastUpdated: "Last updated",
     playWith: "Play the music with",
   },
   notFound: {

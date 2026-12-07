@@ -21,6 +21,7 @@ const routes: RoutesConfig = {
   "/playlist": true,
   "/work": true,
   "/blog": true,
+  "/privacy": true, // linked from the footer, not shown in the header
   "/gallery": false, // replaced in the header by the language (i18n) switcher
 };
 

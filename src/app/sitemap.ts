@@ -1,25 +1,38 @@
-import { getPosts } from "@/utils/utils";
-import { baseURL, routes as routesConfig } from "@/resources";
+import type { MetadataRoute } from "next";
+import { getPostLocales, getPosts, type Collection } from "@/utils/utils";
+import { routes as routesConfig } from "@/resources";
+import { locales } from "@/i18n/config";
+import { absoluteUrl, languageAlternates } from "@/i18n/seo";
 
-export default async function sitemap() {
-  const blogs = getPosts(["src", "app", "blog", "posts"]).map((post) => ({
-    url: `${baseURL}/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
-
-  const works = getPosts(["src", "app", "work", "projects"]).map((post) => ({
-    url: `${baseURL}/work/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
+/** One entry per page and language, each with its hreflang alternates */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const today = new Date().toISOString().split("T")[0];
 
   const activeRoutes = Object.keys(routesConfig).filter(
     (route) => routesConfig[route as keyof typeof routesConfig],
   );
 
-  const routes = activeRoutes.map((route) => ({
-    url: `${baseURL}${route !== "/" ? route : ""}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
+  const pages = activeRoutes.flatMap((route) =>
+    locales.map((locale) => ({
+      url: absoluteUrl(locale, route),
+      lastModified: today,
+      alternates: { languages: languageAlternates(route) },
+    })),
+  );
 
-  return [...routes, ...blogs, ...works];
+  const collection = (name: Collection) =>
+    locales.flatMap((locale) =>
+      getPosts(name, locale)
+        .filter((post) => !post.metadata.draft)
+        .map((post) => {
+          const path = `/${name}/${post.slug}`;
+          return {
+            url: absoluteUrl(locale, path),
+            lastModified: post.metadata.publishedAt,
+            alternates: { languages: languageAlternates(path, getPostLocales(name, post.slug)) },
+          };
+        }),
+    );
+
+  return [...pages, ...collection("blog"), ...collection("work"), ...collection("playlist")];
 }

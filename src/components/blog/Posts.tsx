@@ -1,9 +1,10 @@
 import { getPosts } from "@/utils/utils";
 import { Grid } from "@once-ui-system/core";
 import Post from "./Post";
-import { getLocale } from "@/i18n/server";
+import type { Locale } from "@/i18n/config";
 
 interface PostsProps {
+  locale: Locale;
   range?: [number] | [number, number];
   columns?: "1" | "2" | "3";
   thumbnail?: boolean;
@@ -11,15 +12,15 @@ interface PostsProps {
   exclude?: string[];
 }
 
-export async function Posts({
+export function Posts({
+  locale,
   range,
   columns = "1",
   thumbnail = false,
   exclude = [],
   direction,
 }: PostsProps) {
-  const locale = await getLocale();
-  let allBlogs = getPosts(["src", "app", "blog", "posts"], locale);
+  let allBlogs = getPosts("blog", locale);
 
   // Exclude by slug (exact match)
   if (exclude.length) {

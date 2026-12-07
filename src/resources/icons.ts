@@ -13,6 +13,7 @@ import {
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
   HiOutlineLanguage,
+  HiPlay,
 } from "react-icons/hi2";
 
 import {
@@ -54,6 +55,7 @@ export const iconLibrary: Record<string, IconType> = {
   threads: FaThreads,
   whatsapp: FaWhatsapp, // Nuevo icono agregado
   arrowUpRightFromSquare: HiArrowTopRightOnSquare,
+  play: HiPlay,
   document: HiOutlineDocument,
   rocket: HiOutlineRocketLaunch,
   javascript: SiJavascript,

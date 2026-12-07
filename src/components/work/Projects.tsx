@@ -1,17 +1,17 @@
 import { getPosts } from "@/utils/utils";
 import { Column } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
-import { getLocale } from "@/i18n/server";
+import { localizedPath, type Locale } from "@/i18n/config";
 import { featuredHref } from "@/resources/locales/shared";
 
 interface ProjectsProps {
+  locale: Locale;
   range?: [number, number?];
   exclude?: string[];
 }
 
-export async function Projects({ range, exclude }: ProjectsProps) {
-  const locale = await getLocale();
-  let allProjects = getPosts(["src", "app", "work", "projects"], locale);
+export function Projects({ locale, range, exclude }: ProjectsProps) {
+  let allProjects = getPosts("work", locale);
 
   // Exclude by slug (exact match)
   if (exclude && exclude.length > 0) {
@@ -36,7 +36,7 @@ export async function Projects({ range, exclude }: ProjectsProps) {
         <ProjectCard
           priority={index < 2}
           key={post.slug}
-          href={`/work/${post.slug}`}
+          href={localizedPath(locale, `/work/${post.slug}`)}
           images={post.metadata.images}
           title={post.metadata.title}
           description={post.metadata.summary}

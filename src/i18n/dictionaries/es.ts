@@ -25,13 +25,26 @@ const es: Dictionary = {
     viewProject: "Ver proyecto",
   },
   playlist: {
-    recentPlaylists: "Playlists recientes",
+    recentPlaylists: "Otras programaciones",
+    draftNotice: "Borrador: este texto está pendiente de revisión.",
+    businessType: "Para",
+    mood: "Ambiente",
+    viewProgram: "Ver programación",
+    playerTitle: "Escucha esta programación en Bido",
+    playerPlaceholder:
+      "Aquí aparecerá el reproductor de Bido para esta programación. Mientras tanto, puedes abrirla directamente en Bido.",
+    openInBido: "Abrir Bido",
   },
   newsletter: {
     donateNow: "Donar ahora",
     invalidEmail: "Por favor ingresa un correo electrónico válido.",
   },
+  ads: {
+    label: "Publicidad",
+  },
   footer: {
+    privacy: "Privacidad",
+    lastUpdated: "Última actualización",
     playWith: "Reproduce la música con",
   },
   notFound: {

@@ -1,17 +1,25 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Column, DropdownWrapper, Option, ToggleButton } from "@once-ui-system/core";
 
-import { LOCALE_COOKIE, localeLabels, locales, type Locale } from "@/i18n/config";
+import {
+  LOCALE_COOKIE,
+  localeLabels,
+  localizedPath,
+  locales,
+  splitLocale,
+  type Locale,
+} from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
-/** Header button with the i18n icon that switches the site between ES, EN and PT */
+/** Header button with the i18n icon: moves to the same page under /es, /en or /pt */
 export const LanguageSwitcher: React.FC = () => {
   const router = useRouter();
+  const pathname = usePathname() ?? "/";
   const { locale, t } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -19,9 +27,11 @@ export const LanguageSwitcher: React.FC = () => {
   const changeLocale = (value: string) => {
     setIsOpen(false);
     if (value === locale) return;
+    // The cookie only decides where "/" sends the visitor next time; the URL carries the language
     document.cookie = `${LOCALE_COOKIE}=${value}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
-    // Server components read the cookie, so a refresh re-renders everything in the new language
-    startTransition(() => router.refresh());
+    const { path } = splitLocale(pathname);
+    const target = `${localizedPath(value as Locale, path)}${window.location.hash}`;
+    startTransition(() => router.push(target));
   };
 
   return (

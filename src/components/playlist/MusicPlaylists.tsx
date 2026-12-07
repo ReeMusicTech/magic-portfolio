@@ -1,43 +1,51 @@
 "use client";
 
-import { Column, Grid, Row, Text, Button } from "@once-ui-system/core";
-import MusicCard from "./MusicCard";
+import { Column, Grid, Heading, Row, Text, Button } from "@once-ui-system/core";
+import MusicCard, { type ProgramSummary } from "./MusicCard";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { localizedPath } from "@/i18n/config";
+import { AdSlot } from "@/components/AdSlot";
 
 interface MusicPlaylistsProps {
+  /** Programs read from src/content/playlist/<locale> */
+  programs: ProgramSummary[];
   showSupport?: boolean;
 }
 
-export default function MusicPlaylists({ showSupport = true }: MusicPlaylistsProps) {
-  const { t, content } = useLocale();
+export default function MusicPlaylists({ programs, showSupport = true }: MusicPlaylistsProps) {
+  const { locale, t, content } = useLocale();
   const { playlist, playlistPage } = content;
-  const playlists = playlistPage.items;
-  const featuredPlaylists = playlists.filter(playlist => playlist.featured);
-  const regularPlaylists = playlists.filter(playlist => !playlist.featured);
+  // The first two programs get the large cards on top, the rest go in the grid below
+  const featuredPlaylists = programs.slice(0, 2);
+  const regularPlaylists = programs.slice(2);
+  const href = (slug: string) => localizedPath(locale, `/playlist/${slug}`);
 
   return (
     <Column maxWidth="m" paddingTop="24">
       {/* Header */}
       <Column gap="16" marginBottom="l" marginLeft="24">
-        <Text variant="heading-strong-xl" onBackground="neutral-strong">
+        <Heading as="h1" variant="heading-strong-xl" onBackground="neutral-strong">
           {playlist.title}
-        </Text>
+        </Heading>
         <Text variant="body-default-m" onBackground="neutral-weak">
           {playlistPage.intro}
         </Text>
+        {playlistPage.draft && (
+          <Text variant="label-strong-s" onBackground="warning-strong">
+            {t.playlist.draftNotice}
+          </Text>
+        )}
       </Column>
 
       <Column fillWidth flex={1} gap="40">
         {/* Featured Playlists - Top row with 2 large cards */}
         {featuredPlaylists.length > 0 && (
           <Grid columns="2" s={{ columns: "1" }} fillWidth gap="16">
-            {featuredPlaylists.map((playlist, index) => (
+            {featuredPlaylists.map((program) => (
               <MusicCard
-                key={index}
-                title={playlist.title}
-                description={playlist.description}
-                platform={playlist.platform}
-                url={playlist.url}
+                key={program.slug}
+                program={program}
+                href={href(program.slug)}
                 size="large"
               />
             ))}
@@ -47,24 +55,24 @@ export default function MusicPlaylists({ showSupport = true }: MusicPlaylistsPro
         {/* Regular Playlists - Responsive grid */}
         {regularPlaylists.length > 0 && (
           <Grid 
-            columns="3" 
-            l={{ columns: "2" }} 
+            columns="2"
             s={{ columns: "1" }} 
             fillWidth 
             gap="16"
           >
-            {regularPlaylists.map((playlist, index) => (
+            {regularPlaylists.map((program) => (
               <MusicCard
-                key={index}
-                title={playlist.title}
-                description={playlist.description}
-                platform={playlist.platform}
-                url={playlist.url}
+                key={program.slug}
+                program={program}
+                href={href(program.slug)}
                 size="medium"
               />
             ))}
           </Grid>
         )}
+
+        {/* Between the grid and the donations section, never next to the donate button */}
+        <AdSlot placement="playlistIndex" marginTop="16" marginBottom="16" />
 
         {/* Support Section */}
         {showSupport && (

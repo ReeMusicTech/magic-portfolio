@@ -3,7 +3,6 @@ import {
   basePerson,
   calendarLink,
   featuredHref,
-  playlistUrls,
   projectImages,
   socialLinks,
   type SiteContent,
@@ -236,66 +235,21 @@ const es: SiteContent = {
 
   playlist: {
     path: "/playlist",
-    id: "",
-    name: "",
     label: "Playlist",
-    title: "Música que he creado para ambientar puntos de venta.",
-    description: `Playlists creadas por ${person.name} para negocios y puntos de venta`,
+    // BORRADOR: título y descripción pendientes de revisión
+    title: "Música para negocios: programaciones de Bido por tipo de local",
+    description: "Programaciones musicales de Bido para lobbies de hotel, restaurantes, cafeterías y tiendas de moda, con música licenciada para uso comercial.",
   },
 
   playlistPage: {
+    // BORRADOR: quita esta línea cuando apruebes la introducción
+    draft: true,
     intro:
-      "Cada playlist está cuidadosamente diseñada para mejorar la experiencia del cliente en espacios comerciales. Todas las canciones son originales y 100 % libres de regalías, lo que garantiza un uso fluido y legal en tu punto de venta. Explora los distintos estilos y ambientes disponibles en tu plataforma favorita.",
+      "Estas son programaciones de Bido con música que he creado para ambientar negocios. Cada una está pensada para un tipo de local y un momento del día. Entra a la que corresponde a tu negocio para ver recomendaciones de horario, volumen y ritmo, entender qué licencia necesitas para poner música en público y escucharla en Bido.",
     supportTitle: `Apoya a ${person.firstName}`,
     supportDescription:
       "Tu contribución nos ayuda a seguir creando música pensada para negocios de todo el mundo. Cada donación impulsa la misión de hacer que la música sea accesible, legal y alineada con la marca de restaurantes, hoteles, cafeterías y más.",
     supportThanks: "¡Gracias por tu apoyo!",
-    items: [
-      {
-        title: "Música para el lobby del hotel",
-        description:
-          "Crea el ambiente perfecto en el lobby de tu hotel: haz clic y descubre una banda sonora curada para dar la bienvenida, relajar e impresionar.",
-        platform: "spotify",
-        url: playlistUrls.lobby,
-        featured: true,
-      },
-      {
-        title: "Tarde en el restaurante",
-        description:
-          "Pon el ambiente ideal para la tarde: una banda sonora cálida y tranquila pensada para elevar la experiencia de mediodía en tu restaurante.",
-        platform: "youtube",
-        url: playlistUrls.restaurant,
-        featured: true,
-      },
-      {
-        title: "Un poco de jazz",
-        description:
-          "Prepara el ambiente perfecto: haz clic y disfruta de jazz suave seleccionado para acompañar el café y la conversación.",
-        platform: "apple",
-        url: playlistUrls.jazz,
-      },
-      {
-        title: "Catálogo",
-        description:
-          "Descubre mi catálogo completo de música libre de regalías, creado para lograr la atmósfera perfecta en cualquier negocio.",
-        platform: "youtube",
-        url: playlistUrls.catalog,
-      },
-      {
-        title: "La mejor música para una tienda de moda",
-        description:
-          "Haz clic y marca tendencia: la playlist definitiva para espacios de retail a la vanguardia de la moda.",
-        platform: "spotify",
-        url: playlistUrls.fashion,
-      },
-      {
-        title: "La mejor nueva música navideña",
-        description:
-          "Celebra la temporada con una banda sonora fresca: música navideña nueva y original, creada para llevar calidez, alegría y un aire festivo moderno a tu espacio.",
-        platform: "spotify",
-        url: playlistUrls.christmas,
-      },
-    ],
   },
 
   work: {
