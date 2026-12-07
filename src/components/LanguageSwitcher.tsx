@@ -16,7 +16,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
-/** Header button with the i18n icon: moves to the same page under /es, /en or /pt */
+/** Header button with the language code: moves to the same page under /es, /en or /pt */
 export const LanguageSwitcher: React.FC = () => {
   const router = useRouter();
   const pathname = usePathname() ?? "/";
@@ -42,7 +42,6 @@ export const LanguageSwitcher: React.FC = () => {
       selectedOption={locale}
       trigger={
         <ToggleButton
-          prefixIcon="language"
           label={localeLabels[locale].short}
           selected={isOpen}
           disabled={isPending}
