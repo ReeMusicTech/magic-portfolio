@@ -89,8 +89,11 @@ export default async function RootLayout({
           `}
         </Script>
         
+        {/* AdSense injects its own <script> into <head> before hydration, which shifts
+            React's matching onto this tag; the mismatch is harmless, so silence it here. */}
         <script
           id="theme-init"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
