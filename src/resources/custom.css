@@ -57,3 +57,42 @@
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
   display: none;
 }
+
+/* Tables written as plain HTML in MDX: <div className="mdx-table"><table>...</table></div> */
+.mdx-table {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 24px;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: var(--radius-m);
+}
+
+.mdx-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-s);
+  line-height: 1.5;
+  color: var(--neutral-on-background-medium);
+}
+
+.mdx-table th,
+.mdx-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--neutral-alpha-medium);
+}
+
+.mdx-table tr:last-child td {
+  border-bottom: none;
+}
+
+.mdx-table th {
+  color: var(--neutral-on-background-strong);
+  background: var(--neutral-alpha-weak);
+  font-weight: 600;
+}
+
+.mdx-table td strong {
+  color: var(--neutral-on-background-strong);
+}
